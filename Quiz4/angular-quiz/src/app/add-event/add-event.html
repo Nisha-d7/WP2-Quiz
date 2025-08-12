@@ -1,0 +1,16 @@
+<h2>Add Event</h2>
+<form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+	<label>Name:</label>
+	<input formControlName="name" />
+	<div *ngIf="eventForm.get('name')?.invalid && eventForm.get('name')?.touched">Name is required.</div>
+
+	<label>Detail:</label>
+	<input formControlName="detail" />
+	<div *ngIf="eventForm.get('detail')?.invalid && eventForm.get('detail')?.touched">Detail is required.</div>
+
+	<label>Category:</label>
+	<input formControlName="category" />
+	<div *ngIf="eventForm.get('category')?.invalid && eventForm.get('category')?.touched">Category is required.</div>
+
+	<button type="submit" [disabled]="eventForm.invalid">Add Event</button>
+</form>
